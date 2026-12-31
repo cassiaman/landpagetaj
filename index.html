@@ -807,9 +807,14 @@
     @media (prefers-reduced-motion: reduce) {
       .btn-3d, .btn-3d::after { animation: none; }
     .video-section { padding: 56px 0 8px; }
-    .video-wrap { max-width: 400px; margin: 0 auto; aspect-ratio: 9/16; border-radius: 22px; overflow: hidden;
-      border: 2px solid rgba(201,162,39,.65); box-shadow: 0 24px 60px rgba(0,0,0,.45); background:#000; }
-    .video-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .video-frame { max-width: 424px; margin: 0 auto; padding: 10px; border-radius: 30px; position: relative;
+      background: linear-gradient(160deg,#f3d27a,#c9a227 35%,#7a5c10 60%,#e8c766);
+      box-shadow: 0 30px 70px rgba(0,0,0,.55), 0 0 0 1px rgba(255,235,180,.35), 0 0 42px rgba(201,162,39,.35); }
+    .video-frame::before { content:''; position:absolute; inset:5px; border-radius:26px; pointer-events:none;
+      border:1px solid rgba(255,248,220,.55); }
+    .video-wrap { width: min(400px, 92vw) !important; margin: 0 auto; aspect-ratio: 9/16 !important; border-radius: 22px; overflow: hidden;
+      position: relative; background:#000; }
+    .video-wrap iframe { position:absolute; inset:0; width: 100% !important; height: 100% !important; border: 0; display: block; }
     .video-sub { text-align:center; opacity:.85; margin: -6px auto 22px; max-width: 560px; }
     }
     .btn-navy-outline {
@@ -2533,13 +2538,13 @@
     <section class="section video-section" id="intro-video">
       <div class="container">
         <div class="section-header reveal">
-          <h2 class="section-title" id="video-title">فيديو تعريفي عن المبنى والمساحات</h2>
+          <h2 class="section-title" id="video-title">فيديو تعريفي بالمساحات</h2>
           <div class="section-divider"></div>
         </div>
         <p class="video-sub" id="video-sub">شاهد جولة سريعة داخل المبنى ومساحاته</p>
-        <div class="video-wrap reveal">
+        <div class="video-frame reveal"><div class="video-wrap">
           <iframe id="intro-video-frame" src="https://www.youtube.com/embed/3EADfFe4Cec?rel=0" title="Intro video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        </div>
+        </div></div>
       </div>
     </section>
 
@@ -4110,9 +4115,9 @@
           btnEmail: 'تواصل عبر البريد الإلكتروني',
           btnWhatsapp: 'تواصل عبر واتساب',
           btn3dTour: 'جولة ثلاثية الأبعاد داخل المبنى',
-          videoTitle: 'فيديو تعريفي عن المبنى والمساحات',
-          videoSub: 'شاهد جولة سريعة داخل المبنى ومساحاته',
-          videoId: '3EADfFe4Cec',
+          introVideoTitle: 'فيديو تعريفي بالمساحات',
+          introVideoSub: 'شاهد جولة سريعة داخل المبنى ومساحاته',
+          introVideoId: '3EADfFe4Cec',
           sec01Title: 'تفاصيل العقار',
           specs: [
             {
@@ -4415,9 +4420,9 @@
           btnEmail: 'Inquire via Email',
           btnWhatsapp: 'Chat on WhatsApp',
           btn3dTour: '3D Tour Inside the Building',
-          videoTitle: 'Intro Video: The Building & Spaces',
-          videoSub: 'Watch a quick tour inside the building and its spaces',
-          videoId: 't7kqQYlFuXY',
+          introVideoTitle: 'Intro Video of the Spaces',
+          introVideoSub: 'Watch a quick tour inside the building and its spaces',
+          introVideoId: 't7kqQYlFuXY',
           sec01Title: 'Property Specifications',
           specs: [
             {
@@ -4720,9 +4725,9 @@
           btnEmail: 'E-posta ile İletişim',
           btnWhatsapp: 'WhatsApp ile İletişim',
           btn3dTour: 'Binanın İçinde 3B Tur',
-          videoTitle: 'Tanıtım Videosu: Bina ve Alanlar',
-          videoSub: 'Binanın ve alanlarının içinde hızlı bir tur izleyin',
-          videoId: 't7kqQYlFuXY',
+          introVideoTitle: 'Alanların Tanıtım Videosu',
+          introVideoSub: 'Binanın ve alanlarının içinde hızlı bir tur izleyin',
+          introVideoId: 't7kqQYlFuXY',
           sec01Title: 'Gayrimenkul Özellikleri',
           specs: [
             {
@@ -5109,12 +5114,12 @@
           if (span) span.textContent = t.btn3dTour;
         }
         const videoTitle = document.getElementById('video-title');
-        if (videoTitle && t.videoTitle) videoTitle.textContent = t.videoTitle;
+        if (videoTitle && t.introVideoTitle) videoTitle.textContent = t.introVideoTitle;
         const videoSub = document.getElementById('video-sub');
-        if (videoSub && t.videoSub) videoSub.textContent = t.videoSub;
+        if (videoSub && t.introVideoSub) videoSub.textContent = t.introVideoSub;
         const videoFrame = document.getElementById('intro-video-frame');
-        if (videoFrame && t.videoId && !videoFrame.src.includes('/embed/' + t.videoId)) {
-          videoFrame.src = 'https://www.youtube.com/embed/' + t.videoId + '?rel=0';
+        if (videoFrame && t.introVideoId && !videoFrame.src.includes('/embed/' + t.introVideoId)) {
+          videoFrame.src = 'https://www.youtube.com/embed/' + t.introVideoId + '?rel=0';
         }
 
         // Section 01
@@ -5320,7 +5325,7 @@
         // Update Video Embed to match current language (Arabic vs English/Turkish YouTube video)
         const videoContainerEl = document.getElementById('video-container');
         if (videoContainerEl && t.videoUrl) {
-          renderVideo(t.videoUrl, videoContainerEl, t.videoTitle);
+          renderVideo(t.videoUrl, videoContainerEl, t.introVideoTitle);
         }
         const videoExtLinkText = document.getElementById('video-external-link-text');
         if (videoExtLinkText && t.videoWatchBtn) {
