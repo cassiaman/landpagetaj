@@ -806,6 +806,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .btn-3d, .btn-3d::after { animation: none; }
+    }
     .video-section { padding: 56px 0 8px; }
     .video-frame { max-width: 424px; margin: 0 auto; padding: 10px; border-radius: 30px; position: relative;
       background: linear-gradient(160deg,#f3d27a,#c9a227 35%,#7a5c10 60%,#e8c766);
@@ -816,7 +817,6 @@
       position: relative; background:#000; }
     .video-wrap iframe { position:absolute; inset:0; width: 100% !important; height: 100% !important; border: 0; display: block; }
     .video-sub { text-align:center; opacity:.85; margin: -6px auto 22px; max-width: 560px; }
-    }
     .btn-navy-outline {
       background: rgba(255, 255, 255, 0.08);
       color: var(--color-white);
@@ -5325,7 +5325,7 @@
         // Update Video Embed to match current language (Arabic vs English/Turkish YouTube video)
         const videoContainerEl = document.getElementById('video-container');
         if (videoContainerEl && t.videoUrl) {
-          renderVideo(t.videoUrl, videoContainerEl, t.introVideoTitle);
+          renderVideo(t.videoUrl, videoContainerEl, t.videoTitle);
         }
         const videoExtLinkText = document.getElementById('video-external-link-text');
         if (videoExtLinkText && t.videoWatchBtn) {
